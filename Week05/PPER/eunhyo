@@ -1,0 +1,11 @@
+import itertools
+
+with open("rosalind_perm.txt", "r") as f:
+    n = int(f.read().strip())
+
+perms = list(itertools.permutations(range(1, n + 1)))
+
+with open("output.txt", "w") as f:
+    f.write(f"{len(perms)}\n")
+    for p in perms:
+        f.write(" ".join(map(str, p)) + "\n")
